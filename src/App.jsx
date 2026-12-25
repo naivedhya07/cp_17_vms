@@ -1,4 +1,8 @@
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import AuthPage from "./modules/auth/AuthPage";
+import EventsPage from "./modules/events/EventsPage";
+import MyEvents from "./modules/registrations/MyEvents";
+import AdminDashboard from "./modules/admin/AdminDashboard";
 
 function App() {
     return (
@@ -13,10 +17,10 @@ function App() {
 
             <div style={{ padding: "24px" }}>
                 <Routes>
-                    <Route path="/" element={<h2>Events Module (Teammate 2)</h2>} />
-                    <Route path="/auth" element={<h2>Auth & Profile Module (Teammate 1)</h2>} />
-                    <Route path="/registrations" element={<h2>Registrations Module (Teammate 3)</h2>} />
-                    <Route path="/admin" element={<h2>Admin Dashboard (Teammate 4)</h2>} />
+                    <Route path="/" element={<EventsPage />} />
+                    <Route path="/auth" element={<AuthPage />} />
+                    <Route path="/registrations" element={<MyEvents />} />
+                    <Route path="/admin" element={<AdminDashboard />} />
                 </Routes>
             </div>
         </BrowserRouter>
