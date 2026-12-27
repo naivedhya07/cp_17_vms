@@ -1,111 +1,24 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+body { @apply min-h-screen bg-zinc-100 text-zinc-800 antialiased; font-family: "Segoe UI", system-ui, sans-serif; }
+input, textarea, select { @apply w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900; }
+input[type="checkbox"] { @apply h-4 w-4 p-0 accent-zinc-900; }
+input[type="file"] { @apply mt-2 border-dashed; }
+label { @apply rounded-full; }
+label:has(input[type="checkbox"]) { @apply cursor-pointer border border-zinc-300 px-3 py-1.5 has-[:checked]:border-zinc-900 has-[:checked]:bg-zinc-100; }
+button { @apply cursor-pointer rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-700 disabled:opacity-50; }
+h1 { @apply tracking-tight text-zinc-900; }
+h2 { @apply text-lg text-zinc-900; }
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+main { @apply !max-w-4xl !space-y-5 !p-6; }
+main > header { @apply border-b border-zinc-300 pb-4; }
+main > header button { @apply border border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-50; }
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
+.card { @apply space-y-3 rounded-xl border border-zinc-200 bg-white p-6; }
+section.card p.text-xs { @apply w-fit rounded-md bg-zinc-100 px-2 py-1 font-medium text-zinc-700 empty:hidden; }
+section.card div.bg-amber-50 { @apply border border-zinc-200 bg-zinc-50 p-4; }
+section.card div.bg-amber-50 > p { @apply rounded-lg border border-zinc-200 bg-white px-3 py-2; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
+form.card.max-w-sm { @apply mt-20 space-y-4 p-8 shadow-sm; }
+form.card.max-w-sm h1 { @apply mb-2 text-2xl; }
+form.card.max-w-sm p { @apply text-center text-zinc-600; }
